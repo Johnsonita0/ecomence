@@ -9,3 +9,9 @@ React storefront for the Wearwell clothing store. The backend source is maintain
 3. Run `npm install` and `npm run dev`.
 
 The GitHub repository URL is not the API URL. For deployment, set `VITE_API_URL` to the deployed backend's HTTPS origin before building.
+
+## Source layout
+
+- `src/components` — reusable storefront UI
+- `src/pages` — page-level composition
+- `src/css` — global storefront styles
