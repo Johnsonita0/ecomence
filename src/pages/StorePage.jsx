@@ -108,18 +108,22 @@ function StorePage() {
         onToggleCart={toggleCart}
         onOpenMore={() => setMoreOpen(true)}
       />
-      {!cartOpen && (
-        <button
-          className="floating-cart-button"
-          data-cart-target
-          type="button"
-          onClick={toggleCart}
-          aria-label="Toggle cart"
-          aria-expanded={cartOpen}
-        >
-          <ShoppingCart size={20} strokeWidth={1.8} />
-        </button>
-      )}
+      <button
+        className="floating-cart-button"
+        data-cart-target
+        type="button"
+        onClick={toggleCart}
+        aria-label="Toggle cart"
+        aria-expanded={cartOpen}
+        aria-hidden={cart.length === 0 || cartOpen}
+        tabIndex={cart.length === 0 || cartOpen ? -1 : 0}
+        style={{
+          visibility: cart.length === 0 || cartOpen ? "hidden" : "visible",
+          pointerEvents: cart.length === 0 || cartOpen ? "none" : "auto",
+        }}
+      >
+        <ShoppingCart size={20} strokeWidth={1.8} />
+      </button>
       <MobileMoreMenu isOpen={moreOpen} onClose={() => setMoreOpen(false)} />
       <CartDrawer
         isOpen={cartOpen}
