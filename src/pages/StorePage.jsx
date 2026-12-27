@@ -9,6 +9,7 @@ import SiteFooter from "../components/SiteFooter.jsx";
 import StoreHeader from "../components/StoreHeader.jsx";
 import StoryNote from "../components/StoryNote.jsx";
 import Toast from "../components/Toast.jsx";
+import { ShoppingCart } from "lucide-react";
 
 const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:4000").replace(/\/$/, "");
 
@@ -68,7 +69,7 @@ function StorePage() {
     const sourceImage =
       sourceElement?.closest(".wardrobe-detail-panel")?.querySelector(".wardrobe-detail-image img") ||
       sourceElement?.closest(".grid-card")?.querySelector(".grid-photo img");
-    const cartTarget = document.querySelector(".site-header [data-cart-target]");
+    const cartTarget = document.querySelector(".floating-cart-button");
 
     if (
       !sourceImage ||
@@ -107,6 +108,18 @@ function StorePage() {
         onToggleCart={toggleCart}
         onOpenMore={() => setMoreOpen(true)}
       />
+      {!cartOpen && (
+        <button
+          className="floating-cart-button"
+          data-cart-target
+          type="button"
+          onClick={toggleCart}
+          aria-label="Toggle cart"
+          aria-expanded={cartOpen}
+        >
+          <ShoppingCart size={20} strokeWidth={1.8} />
+        </button>
+      )}
       <MobileMoreMenu isOpen={moreOpen} onClose={() => setMoreOpen(false)} />
       <CartDrawer
         isOpen={cartOpen}
