@@ -1,5 +1,4 @@
 import React, { useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
 import ProductCard from "./ProductCard.jsx";
 
 function ProductRail({ products, error, onAdd }) {
@@ -36,7 +35,7 @@ function ProductRail({ products, error, onAdd }) {
           ))}
         </div>
       )}
-      <div className="rail-footer"><span>Picked for real life, not just the photo</span><a href="#collection">See the whole collection <ArrowRight size={14} /></a></div>
+      <div className="rail-footer"><span>Picked for real life, not just the photo</span><a href="#collection">See the whole collection</a></div>
     </section>
   );
 }

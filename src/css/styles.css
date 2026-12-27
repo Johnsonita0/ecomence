@@ -46,16 +46,20 @@ h1, h2, h3, p { margin-top: 0; }
 .hero h1 em, .collection-heading h2 em { color: var(--orange); font-weight: 500; }
 .hero-copy > p { max-width: 350px; margin-bottom: 26px; color: #74756c; font-size: 13px; line-height: 1.85; }
 .primary-link { min-height: 47px; display: inline-flex; align-items: center; justify-content: center; gap: 25px; padding: 0 18px; background: var(--green); color: white; font-size: 11px; border: none; }
-.primary-link svg, .rail-footer svg { transition: transform .2s ease; }
-.primary-link:hover svg, .rail-footer a:hover svg { transform: translateX(3px); }
 .hero-footnote { display: flex; align-items: center; gap: 12px; margin-top: 59px; color: #85867d; font-size: 9px; letter-spacing: .03em; }
 .hero-footnote span:first-child { color: var(--ink); font-weight: 600; }
 .footnote-line { display: inline-block; width: 44px; height: 1px; background: #b7b7ac; }
 .hero-visual { position: relative; min-height: 475px; background: #d6d2c7; }
-.hero-visual > img { height: 100%; min-height: 475px; object-fit: cover; object-position: center 43%; }
-.hero-image-label { position: absolute; left: 20px; bottom: 20px; width: calc(100% - 40px); display: flex; justify-content: space-between; align-items: end; color: white; text-shadow: 0 1px 5px #28282080; font-size: 9px; line-height: 1.65; letter-spacing: .1em; }
-.hero-image-label span:last-child { font-size: 8px; }
-.round-stamp { position: absolute; width: 90px; height: 90px; right: -24px; top: 22px; background: var(--orange); color: #fff; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; text-align: center; font-family: "Playfair Display", serif; font-size: 14px; line-height: 1.1; transform: rotate(9deg); }
+.hero-visual > img { height: 100%; min-height: 475px; object-fit: cover; object-position: center 43%; animation: hero-image-in .45s ease both; }
+@keyframes hero-image-in { from { opacity: .5; } to { opacity: 1; } }
+.hero-carousel-controls { position: absolute; z-index: 2; top: 16px; left: 16px; display: flex; align-items: center; gap: 11px; padding: 9px 12px; border-radius: 24px; background: #f6f4efdf; color: var(--ink); }
+.hero-carousel-count { font-size: 9px; font-weight: 600; white-space: nowrap; }
+.hero-carousel-dots { display: flex; align-items: center; gap: 5px; }
+.hero-carousel-dot { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 8px; background: #9c9c91; transition: width .2s, background .2s; }
+.hero-carousel-dot.active { width: 18px; background: var(--green); }
+.hero-carousel-dot:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.hero-image-label { position: absolute; left: 20px; bottom: 22px; width: calc(100% - 145px); color: white; text-shadow: 0 1px 5px #28282080; font-size: 9px; line-height: 1.65; letter-spacing: .1em; }
+.round-stamp { position: absolute; width: 90px; height: 90px; right: 18px; bottom: 16px; background: var(--orange); color: #fff; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-family: "Playfair Display", serif; font-size: 14px; line-height: 1.1; transform: rotate(9deg); }
 
 .rail-section { padding: 38px 5.4% 64px; background: #eeece5; }
 .section-topline, .collection-heading { display: flex; justify-content: space-between; align-items: end; }
@@ -166,7 +170,12 @@ h1, h2, h3, p { margin-top: 0; }
   .primary-link { min-height: 43px; }
   .hero-footnote { margin-top: 23px; }
   .hero-visual, .hero-visual > img { min-height: 370px; height: 370px; }
-  .round-stamp { width: 77px; height: 77px; right: -9px; font-size: 12px; }
+  .round-stamp { width: 77px; height: 77px; right: 12px; bottom: 13px; font-size: 12px; }
+  .hero-carousel-controls { top: 11px; left: 11px; gap: 8px; padding: 8px 10px; }
+  .hero-carousel-dots { gap: 4px; }
+  .hero-carousel-dot { width: 5px; height: 5px; }
+  .hero-carousel-dot.active { width: 15px; }
+  .hero-image-label { left: 13px; bottom: 17px; width: calc(100% - 105px); font-size: 8px; }
   .rail-section { padding: 34px 5% 45px; }
   .section-topline h2 { font-size: 27px; }
   .rail-controls { gap: 5px; }

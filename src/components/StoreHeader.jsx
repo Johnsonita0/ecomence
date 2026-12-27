@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, ShoppingBag } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 
 function StoreHeader({ bagCount, onOpenBag }) {
   return (
@@ -7,7 +7,7 @@ function StoreHeader({ bagCount, onOpenBag }) {
       <div className="announcement">
         <span>Thoughtful everyday style</span>
         <span className="announcement-detail">Free shipping on orders over $100</span>
-        <span className="announcement-right">Made for your kind of everyday <ArrowRight size={13} /></span>
+        <span className="announcement-right">Made for your kind of everyday</span>
       </div>
 
       <header className="site-header">
