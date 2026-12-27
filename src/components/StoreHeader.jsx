@@ -1,7 +1,7 @@
 import React from "react";
-import { ShoppingBag } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 
-function StoreHeader({ bagCount, onOpenBag }) {
+function StoreHeader({ cartOpen, onToggleCart }) {
   return (
     <>
       <div className="announcement">
@@ -19,9 +19,9 @@ function StoreHeader({ bagCount, onOpenBag }) {
         </nav>
         <div className="header-actions">
           <a className="account-link" href="#story">A little about us</a>
-          <button className="bag-button" type="button" onClick={onOpenBag} aria-label={`Open bag, ${bagCount} items`}>
-            <ShoppingBag size={18} strokeWidth={1.7} />
-            <span>Bag</span><span className="bag-count">{bagCount}</span>
+          <button className="cart-button" data-cart-target type="button" onClick={onToggleCart} aria-label="Toggle cart" aria-expanded={cartOpen}>
+            <ShoppingCart size={18} strokeWidth={1.7} />
+            <span>Cart</span>
           </button>
         </div>
       </header>

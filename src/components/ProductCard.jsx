@@ -10,8 +10,8 @@ function ProductCard({ product, onAdd }) {
         <img src={product.image} alt={product.name} loading="lazy" />
         {product.badge && <span className="product-badge">{product.badge}</span>}
         <button className="favorite-button" type="button" aria-label={`Save ${product.name}`}><Heart size={17} /></button>
-        <button className="grid-add" type="button" onClick={() => onAdd(product)}>
-          Add to bag <Plus size={15} />
+        <button className="grid-add" type="button" onClick={(event) => onAdd(product, event.currentTarget)}>
+          Add to cart <Plus size={15} />
         </button>
       </div>
       <div className="product-details">

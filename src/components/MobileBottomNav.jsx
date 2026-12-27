@@ -1,7 +1,7 @@
 import React from "react";
-import { Home, Menu, ShoppingBag, Store } from "lucide-react";
+import { Home, Menu, ShoppingCart, Store } from "lucide-react";
 
-function MobileBottomNav({ bagCount, onOpenBag, onOpenMore }) {
+function MobileBottomNav({ cartOpen, onToggleCart, onOpenMore }) {
   return (
     <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
       <a className="mobile-nav-item" href="#home">
@@ -12,12 +12,9 @@ function MobileBottomNav({ bagCount, onOpenBag, onOpenMore }) {
         <Store size={19} />
         <span>Shop</span>
       </a>
-      <button className="mobile-nav-item" type="button" onClick={onOpenBag} aria-label={`Open bag, ${bagCount} items`}>
-        <span className="mobile-nav-icon">
-          <ShoppingBag size={19} />
-          {bagCount > 0 && <span className="mobile-nav-count">{bagCount}</span>}
-        </span>
-        <span>Bag</span>
+      <button className="mobile-nav-item" type="button" onClick={onToggleCart} aria-label="Toggle cart" aria-expanded={cartOpen}>
+        <ShoppingCart size={19} />
+        <span>Cart</span>
       </button>
       <button className="mobile-nav-item" type="button" onClick={onOpenMore} aria-label="Open more menu">
         <Menu size={19} />

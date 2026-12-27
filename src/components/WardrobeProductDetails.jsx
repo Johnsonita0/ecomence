@@ -16,8 +16,8 @@ function WardrobeProductDetails({ product, onAdd }) {
           <span>Color</span><strong>{product.color}</strong>
         </div>
         <strong className="wardrobe-detail-price">{money(product.price)}</strong>
-        <button className="wardrobe-add-button" type="button" onClick={() => onAdd(product)}>
-          Add to bag <Plus size={16} />
+        <button className="wardrobe-add-button" type="button" onClick={(event) => onAdd(product, event.currentTarget)}>
+          Add to cart <Plus size={16} />
         </button>
       </div>
       <div className="wardrobe-detail-image">

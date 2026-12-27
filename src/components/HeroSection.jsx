@@ -57,7 +57,6 @@ function HeroSection() {
         <p>Pieces you reach for on repeat. Easy to wear, lovely to live in, and chosen with you in mind.</p>
         <a className="primary-link" href="#collection">Meet your new favorites</a>
         <div className="hero-footnote">
-          <span>{String(activeSlide + 1).padStart(2, "0")} / 07</span>
           <span className="footnote-line" />
           <span>New season, softer edges</span>
         </div>
@@ -65,7 +64,6 @@ function HeroSection() {
       <div className="hero-visual">
         <img key={slide.image} src={slide.image} alt={slide.alt} />
         <div className="hero-carousel-controls" aria-label="Hero slides">
-          <span className="hero-carousel-count">{String(activeSlide + 1).padStart(2, "0")} / 07</span>
           <div className="hero-carousel-dots">
             {heroSlides.map((heroSlide, index) => (
               <button

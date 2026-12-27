@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import BagDrawer from "../components/BagDrawer.jsx";
+import React, { useEffect, useRef, useState } from "react";
+import CartDrawer from "../components/CartDrawer.jsx";
 import HeroSection from "../components/HeroSection.jsx";
 import MobileBottomNav from "../components/MobileBottomNav.jsx";
 import MobileMoreMenu from "../components/MobileMoreMenu.jsx";
@@ -14,11 +14,13 @@ const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:4000").replac
 
 function StorePage() {
   const [products, setProducts] = useState([]);
-  const [bag, setBag] = useState([]);
-  const [bagOpen, setBagOpen] = useState(false);
+  const [cart, setCart] = useState([]);
+  const [cartOpen, setCartOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
+  const [flyingItem, setFlyingItem] = useState(null);
+  const flightId = useRef(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -34,24 +36,10 @@ function StorePage() {
     return () => controller.abort();
   }, []);
 
-  const bagCount = bag.reduce((total, item) => total + item.quantity, 0);
-  const subtotal = bag.reduce((total, item) => total + item.price * item.quantity, 0);
-
-  function addToBag(product) {
-    setBag((items) => {
-      const existing = items.find((item) => item.id === product.id);
-      return existing
-        ? items.map((item) =>
-            item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item,
-          )
-        : [...items, { ...product, quantity: 1 }];
-    });
-    setNotice(`${product.name} added to your bag`);
-    window.setTimeout(() => setNotice(""), 2200);
-  }
+  const subtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
 
   function changeQuantity(productId, amount) {
-    setBag((items) =>
+    setCart((items) =>
       items
         .map((item) =>
           item.id === productId ? { ...item, quantity: item.quantity + amount } : item,
@@ -60,32 +48,93 @@ function StorePage() {
     );
   }
 
+  function toggleCart() {
+    setCartOpen((open) => !open);
+  }
+
+  function addToCart(product, sourceElement) {
+    setCart((items) => {
+      const existing = items.find((item) => item.id === product.id);
+      return existing
+        ? items.map((item) =>
+            item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item,
+          )
+        : [...items, { ...product, quantity: 1 }];
+    });
+
+    setNotice(`${product.name} added to your cart`);
+    window.setTimeout(() => setNotice(""), 2200);
+
+    const sourceImage =
+      sourceElement?.closest(".wardrobe-detail-panel")?.querySelector(".wardrobe-detail-image img") ||
+      sourceElement?.closest(".grid-card")?.querySelector(".grid-photo img");
+    const cartTarget = document.querySelector(".site-header [data-cart-target]");
+
+    if (
+      !sourceImage ||
+      !cartTarget ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+
+    const source = sourceImage.getBoundingClientRect();
+    const target = cartTarget.getBoundingClientRect();
+    flightId.current += 1;
+    setFlyingItem({
+      id: flightId.current,
+      src: sourceImage.currentSrc || sourceImage.src,
+      left: source.left,
+      top: source.top,
+      width: source.width,
+      height: source.height,
+      x: target.left + target.width / 2 - (source.left + source.width / 2),
+      y: target.top + target.height / 2 - (source.top + source.height / 2),
+    });
+  }
+
   return (
-    <div className="store">
-      <StoreHeader bagCount={bagCount} onOpenBag={() => setBagOpen(true)} />
+    <div className={cartOpen ? "store cart-open" : "store"}>
+      <StoreHeader cartOpen={cartOpen} onToggleCart={toggleCart} />
       <main id="home">
         <HeroSection />
-        <ProductRail products={products} error={error} onAdd={addToBag} />
-        <ProductCollection products={products} onAdd={addToBag} />
+        <ProductRail products={products} error={error} onAdd={addToCart} />
+        <ProductCollection products={products} onAdd={addToCart} />
         <StoryNote />
       </main>
       <SiteFooter />
       <Toast>{notice}</Toast>
       <MobileBottomNav
-        bagCount={bagCount}
-        onOpenBag={() => setBagOpen(true)}
+        cartOpen={cartOpen}
+        onToggleCart={toggleCart}
         onOpenMore={() => setMoreOpen(true)}
       />
       <MobileMoreMenu isOpen={moreOpen} onClose={() => setMoreOpen(false)} />
-      <BagDrawer
-        isOpen={bagOpen}
-        items={bag}
+      <CartDrawer
+        isOpen={cartOpen}
+        items={cart}
         subtotal={subtotal}
-        onClose={() => setBagOpen(false)}
+        onClose={() => setCartOpen(false)}
         onChangeQuantity={changeQuantity}
-        onRemove={(productId) => setBag((items) => items.filter((item) => item.id !== productId))}
+        onRemove={(productId) => setCart((items) => items.filter((item) => item.id !== productId))}
         onCheckout={() => setNotice("Checkout can be connected when you're ready.")}
       />
+      {flyingItem && (
+        <img
+          key={flyingItem.id}
+          className="cart-flight"
+          src={flyingItem.src}
+          alt=""
+          aria-hidden="true"
+          style={{
+            left: `${flyingItem.left}px`,
+            top: `${flyingItem.top}px`,
+            width: `${flyingItem.width}px`,
+            height: `${flyingItem.height}px`,
+            "--cart-flight-x": `${flyingItem.x}px`,
+            "--cart-flight-y": `${flyingItem.y}px`,
+          }}
+          onAnimationEnd={() => setFlyingItem((current) => current?.id === flyingItem.id ? null : current)}
+        />
+      )}
     </div>
   );
 }
