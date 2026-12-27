@@ -135,14 +135,14 @@ h1, h2, h3, p { margin-top: 0; }
 
 .toast { position: fixed; z-index: 5; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 10px; padding: 14px 18px; color: white; background: var(--green); box-shadow: 0 8px 30px #24281d30; font-size: 11px; animation: toast-in .2s ease-out; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-.drawer-backdrop { position: fixed; z-index: 10; inset: 0; display: flex; justify-content: flex-end; background: #20231c70; }
+.drawer-backdrop { position: fixed; z-index: 10; inset: 0; display: flex; justify-content: flex-end; overscroll-behavior: contain; background: #20231c70; }
 .cart-open .site-header [data-cart-target] { position: relative; z-index: 11; }
-.cart-drawer { width: min(440px, 100%); height: 100%; display: flex; flex-direction: column; padding: 27px 28px; background: var(--paper); animation: drawer-in .25s ease-out; }
+.cart-drawer { width: min(440px, 100%); height: 100%; display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: contain; padding: 27px 28px; background: var(--paper); animation: drawer-in .25s ease-out; }
 @keyframes drawer-in { from { transform: translateX(20px); opacity: .8; } to { transform: translateX(0); opacity: 1; } }
 .drawer-heading { display: flex; justify-content: space-between; align-items: start; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
 .drawer-heading h2 { margin: 8px 0 0; font-family: "Playfair Display", serif; font-size: 28px; font-weight: 500; }
 .drawer-heading > button { border: 0; background: transparent; padding: 4px; }
-.cart-items { flex: 1; overflow-y: auto; }
+.cart-items { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
 .cart-item { position: relative; display: flex; gap: 15px; padding: 19px 0; border-bottom: 1px solid var(--line); }
 .cart-item > img { width: 90px; height: 112px; object-fit: cover; }
 .cart-item-info { display: flex; flex-direction: column; align-items: start; }
