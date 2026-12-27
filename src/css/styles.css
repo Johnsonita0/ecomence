@@ -70,18 +70,42 @@ h1, h2, h3, p { margin-top: 0; }
 .rail-count i { color: #9a9a91; font-style: normal; }
 .rail-controls button { display: grid; place-items: center; min-width: 62px; height: 34px; padding: 0 10px; border: 1px solid #d5d3ca; border-radius: 20px; background: transparent; font-size: 9px; }
 .rail-controls button:hover { background: white; }
-.product-rail { display: flex; gap: 16px; overflow-x: auto; padding: 26px 1px 8px; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.product-rail::-webkit-scrollbar { display: none; }
-.rail-card { flex: 0 0 calc((100% - 48px) / 4); min-width: 210px; scroll-snap-align: start; }
-.product-photo, .grid-photo { position: relative; overflow: hidden; background: #ddd9d0; }
-.product-photo { height: 328px; }
-.product-photo img, .grid-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
-.rail-card:hover .product-photo img, .grid-card:hover .grid-photo img { transform: scale(1.035); }
+.wardrobe-scene { display: grid; gap: 22px; margin-top: 25px; }
+.wardrobe-rail { position: relative; padding: 10px 18px 0; border: 1px solid #d8d5cb; background: linear-gradient(145deg, #e5e2d9, #eeece5); }
+.wardrobe-rod { position: relative; height: 4px; margin: 4px 9px 0; border-radius: 4px; background: linear-gradient(#a6a69e, #77796f); box-shadow: 0 2px 3px #36382e24; }
+.wardrobe-rod::before, .wardrobe-rod::after { content: ""; position: absolute; top: -4px; width: 3px; height: 16px; background: #8d8e85; }
+.wardrobe-rod::before { left: 0; }
+.wardrobe-rod::after { right: 0; }
+.wardrobe-items { display: flex; gap: 10px; overflow-x: auto; padding: 12px 0 16px; scroll-snap-type: x mandatory; scrollbar-color: #b7b5ab transparent; scrollbar-width: thin; }
+.wardrobe-item { flex: 0 0 106px; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 4px 6px 9px; border: 1px solid transparent; background: transparent; color: var(--ink); scroll-snap-align: center; transition: transform .25s ease, background .25s ease, border-color .25s ease; }
+.wardrobe-item:hover, .wardrobe-item.selected { transform: translateY(-4px); border-color: #d7d4ca; background: #f6f4ef; }
+.wardrobe-item:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.wardrobe-hanger { position: relative; width: 42px; height: 20px; }
+.wardrobe-hanger::before { content: ""; position: absolute; top: -7px; left: 16px; width: 9px; height: 8px; border: 1px solid #77796f; border-bottom: 0; border-radius: 8px 8px 0 0; }
+.wardrobe-hanger::after { content: ""; position: absolute; top: 3px; left: 1px; width: 40px; height: 12px; background: linear-gradient(155deg, transparent 47%, #85867d 49%, #85867d 51%, transparent 53%) left / 50% 100% no-repeat, linear-gradient(25deg, transparent 47%, #85867d 49%, #85867d 51%, transparent 53%) right / 50% 100% no-repeat; }
+.wardrobe-item-image { display: block; width: 82px; height: 116px; overflow: hidden; background: #ddd9d0; }
+.wardrobe-item-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.wardrobe-item:hover .wardrobe-item-image img, .wardrobe-item.selected .wardrobe-item-image img { transform: scale(1.05); }
+.wardrobe-item-name { max-width: 96px; min-height: 24px; font-size: 9px; line-height: 1.35; }
+.wardrobe-detail-panel { display: grid; grid-template-columns: 1fr .9fr; min-height: 290px; overflow: hidden; border: 1px solid var(--line); background: var(--paper); animation: wardrobe-detail-in .35s ease both; }
+@keyframes wardrobe-detail-in { from { opacity: .6; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.wardrobe-detail-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 26px 30px; }
+.wardrobe-detail-copy h3 { margin: 12px 0; font-family: "Playfair Display", serif; font-size: 30px; font-weight: 500; letter-spacing: -.035em; }
+.wardrobe-detail-badge { margin-top: 14px; padding: 6px 9px; background: #e9e7de; color: #585a50; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+.wardrobe-detail-meta { display: flex; gap: 8px; color: #818278; font-size: 11px; }
+.wardrobe-detail-meta strong { color: var(--ink); font-weight: 500; }
+.wardrobe-detail-price { margin-top: 15px; font-size: 14px; font-weight: 600; }
+.wardrobe-add-button { min-height: 43px; display: inline-flex; align-items: center; gap: 14px; margin-top: 20px; padding: 0 16px; border: 0; background: var(--green); color: white; font-size: 10px; }
+.wardrobe-detail-image { min-height: 290px; overflow: hidden; background: #ddd9d0; }
+.wardrobe-detail-image img { width: 100%; height: 100%; object-fit: cover; animation: hero-image-in .35s ease both; }
+.grid-photo { position: relative; overflow: hidden; background: #ddd9d0; }
+.grid-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.grid-card:hover .grid-photo img { transform: scale(1.035); }
 .product-badge { position: absolute; top: 12px; left: 12px; z-index: 1; padding: 7px 9px; background: var(--paper); color: #585a50; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
 .favorite-button { position: absolute; top: 10px; right: 11px; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #f6f4efde; }
 .favorite-button:hover svg { color: var(--orange); }
-.quick-add, .grid-add { position: absolute; bottom: 10px; left: 10px; right: 10px; height: 39px; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; border: 0; background: #f6f4efed; font-size: 10px; opacity: 0; transform: translateY(5px); transition: opacity .2s, transform .2s; }
-.rail-card:hover .quick-add, .grid-card:hover .grid-add, .quick-add:focus-visible, .grid-add:focus-visible { opacity: 1; transform: translateY(0); }
+.grid-add { position: absolute; bottom: 10px; left: 10px; right: 10px; height: 39px; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; border: 0; background: #f6f4efed; font-size: 10px; opacity: 0; transform: translateY(5px); transition: opacity .2s, transform .2s; }
+.grid-card:hover .grid-add, .grid-add:focus-visible { opacity: 1; transform: translateY(0); }
 .product-details { display: flex; justify-content: space-between; gap: 10px; padding-top: 12px; }
 .product-details h3 { margin: 0 0 4px; font-size: 11px; font-weight: 600; }
 .product-details span { color: #818278; font-size: 9px; }
@@ -153,7 +177,6 @@ h1, h2, h3, p { margin-top: 0; }
   .hero-visual, .hero-visual > img { min-height: 410px; }
   .hero-footnote { margin-top: 42px; }
   .rail-section, .collection-section { padding-left: 4%; padding-right: 4%; }
-  .rail-card { flex-basis: calc((100% - 32px) / 3); }
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
@@ -181,10 +204,17 @@ h1, h2, h3, p { margin-top: 0; }
   .rail-controls { gap: 5px; }
   .rail-count { margin-right: 2px; }
   .rail-controls button { min-width: 54px; width: auto; height: 30px; padding: 0 8px; }
-  .product-rail { gap: 12px; padding-top: 20px; margin-right: -5%; padding-right: 5%; }
-  .rail-card { flex: 0 0 74%; min-width: 235px; }
-  .product-photo { height: auto; aspect-ratio: 3 / 3.6; }
-  .quick-add, .grid-add { opacity: 1; transform: none; }
+  .wardrobe-rail { padding-right: 10px; padding-left: 10px; }
+  .wardrobe-items { gap: 6px; }
+  .wardrobe-item { flex-basis: 90px; }
+  .wardrobe-item-image { width: 70px; height: 98px; }
+  .wardrobe-item-name { max-width: 82px; font-size: 8px; }
+  .wardrobe-detail-panel { grid-template-columns: 1fr; }
+  .wardrobe-detail-image { min-height: 250px; height: 250px; }
+  .wardrobe-detail-copy { padding: 20px; }
+  .wardrobe-detail-copy h3 { font-size: 25px; }
+  .wardrobe-add-button { width: 100%; justify-content: center; }
+  .grid-add { opacity: 1; transform: none; }
   .rail-footer { gap: 15px; align-items: center; font-size: 8px; }
   .rail-footer a { gap: 5px; text-align: right; }
   .collection-section { padding: 52px 5% 58px; }
