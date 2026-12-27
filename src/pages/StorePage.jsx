@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import BagDrawer from "../components/BagDrawer.jsx";
 import HeroSection from "../components/HeroSection.jsx";
+import MobileBottomNav from "../components/MobileBottomNav.jsx";
+import MobileMoreMenu from "../components/MobileMoreMenu.jsx";
 import ProductCollection from "../components/ProductCollection.jsx";
 import ProductRail from "../components/ProductRail.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
@@ -14,6 +16,7 @@ function StorePage() {
   const [products, setProducts] = useState([]);
   const [bag, setBag] = useState([]);
   const [bagOpen, setBagOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
 
@@ -68,6 +71,12 @@ function StorePage() {
       </main>
       <SiteFooter />
       <Toast>{notice}</Toast>
+      <MobileBottomNav
+        bagCount={bagCount}
+        onOpenBag={() => setBagOpen(true)}
+        onOpenMore={() => setMoreOpen(true)}
+      />
+      <MobileMoreMenu isOpen={moreOpen} onClose={() => setMoreOpen(false)} />
       <BagDrawer
         isOpen={bagOpen}
         items={bag}

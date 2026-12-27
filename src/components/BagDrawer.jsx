@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, Minus, Plus, ShoppingBag, X } from "lucide-react";
+import { Minus, Plus, ShoppingBag, X } from "lucide-react";
 
 const money = (amount) => `$${Number(amount).toFixed(2)}`;
 
@@ -20,7 +20,7 @@ function BagDrawer({ isOpen, items, subtotal, onClose, onChangeQuantity, onRemov
             <ShoppingBag size={30} strokeWidth={1.3} />
             <h3>Your bag's taking a little break.</h3>
             <p>There's something lovely waiting on the rail.</p>
-            <button className="primary-link" type="button" onClick={onClose}>Back to the good stuff <ArrowRight size={15} /></button>
+            <button className="primary-link" type="button" onClick={onClose}>Back to the good stuff</button>
           </div>
         ) : (
           <>
@@ -43,7 +43,7 @@ function BagDrawer({ isOpen, items, subtotal, onClose, onChangeQuantity, onRemov
             <div className="drawer-summary">
               <div><span>Subtotal</span><strong>{money(subtotal)}</strong></div>
               <p>Shipping and any applicable taxes are calculated at checkout.</p>
-              <button className="checkout-button" type="button" onClick={onCheckout}>Continue to checkout <ArrowRight size={16} /></button>
+              <button className="checkout-button" type="button" onClick={onCheckout}>Continue to checkout</button>
             </div>
           </>
         )}

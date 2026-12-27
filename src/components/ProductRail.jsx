@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import ProductCard from "./ProductCard.jsx";
 
 function ProductRail({ products, error, onAdd }) {
@@ -21,8 +21,8 @@ function ProductRail({ products, error, onAdd }) {
         <div><span className="eyebrow">A GOOD PLACE TO START</span><h2 id="rail-title">On the rail <span>right now</span></h2></div>
         <div className="rail-controls">
           <span className="rail-count">{String(Math.min(railIndex + 1, products.length || 1)).padStart(2, "0")} <i>/ {String(products.length).padStart(2, "0")}</i></span>
-          <button type="button" onClick={() => moveRail(-1)} aria-label="Previous products"><ArrowLeft size={17} /></button>
-          <button type="button" onClick={() => moveRail(1)} aria-label="Next products"><ArrowRight size={17} /></button>
+          <button type="button" onClick={() => moveRail(-1)} aria-label="Previous products">Previous</button>
+          <button type="button" onClick={() => moveRail(1)} aria-label="Next products">Next</button>
         </div>
       </div>
       {error ? (

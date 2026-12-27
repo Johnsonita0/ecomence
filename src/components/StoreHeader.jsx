@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, Menu, ShoppingBag } from "lucide-react";
+import { ArrowRight, ShoppingBag } from "lucide-react";
 
 function StoreHeader({ bagCount, onOpenBag }) {
   return (
@@ -23,7 +23,6 @@ function StoreHeader({ bagCount, onOpenBag }) {
             <ShoppingBag size={18} strokeWidth={1.7} />
             <span>Bag</span><span className="bag-count">{bagCount}</span>
           </button>
-          <button className="mobile-menu" type="button" aria-label="Menu"><Menu size={21} /></button>
         </div>
       </header>
     </>
