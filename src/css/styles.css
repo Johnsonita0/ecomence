@@ -26,7 +26,7 @@ img { display: block; width: 100%; }
 .announcement-detail { opacity: .76; }
 .announcement-right { display: flex; align-items: center; gap: 7px; }
 .site-header { height: 78px; padding: 0 5.4%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
-.wordmark { font-size: 28px; font-weight: 700; letter-spacing: -.09em; }
+.wordmark { font-size: clamp(18px, 2.2vw, 26px); font-weight: 700; letter-spacing: -.09em; white-space: nowrap; }
 .wordmark span { color: var(--orange); }
 .desktop-nav { height: 100%; display: flex; align-items: center; gap: 39px; margin-left: 65px; }
 .desktop-nav a { height: 100%; display: flex; align-items: center; color: #696a61; font-size: 12px; position: relative; }
@@ -191,7 +191,7 @@ h1, h2, h3, p { margin-top: 0; }
   .announcement { height: 30px; justify-content: center; font-size: 9px; }
   .announcement-detail { display: none; }
   .site-header { height: 62px; }
-  .wordmark { font-size: 25px; }
+  .wordmark { font-size: clamp(14px, 4.8vw, 20px); letter-spacing: -.06em; }
   .desktop-nav, .account-link { display: none; }
   .header-actions { gap: 13px; }
   .hero { display: flex; flex-direction: column; padding: 32px 5% 35px; gap: 28px; }
@@ -241,7 +241,8 @@ h1, h2, h3, p { margin-top: 0; }
   .grid-add { bottom: 7px; left: 7px; right: 7px; height: 34px; font-size: 9px; }
   .story-section { padding: 45px 20px; }
   .story-section > p { font-size: 32px; }
-  .site-footer { min-height: 76px; padding: 18px 5%; }
+  .site-footer { min-height: 76px; padding: 18px 5%; flex-wrap: wrap; gap: 8px 14px; }
+  .site-footer .wordmark { flex-basis: 100%; font-size: 18px; }
   .site-footer > span:nth-child(2) { display: none; }
   .cart-drawer { padding: 23px 20px; }
   .cart-open .drawer-backdrop { bottom: calc(64px + env(safe-area-inset-bottom)); }
@@ -289,7 +290,7 @@ h1, h2, h3, p { margin-top: 0; }
     justify-content: space-between;
     border-bottom: 1px solid var(--line);
   }
-  .mobile-more-header .wordmark { font-size: 25px; }
+  .mobile-more-header .wordmark { font-size: clamp(16px, 5vw, 22px); }
   .mobile-more-header button {
     width: 40px;
     height: 40px;

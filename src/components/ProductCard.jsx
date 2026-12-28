@@ -1,7 +1,6 @@
 import React from "react";
 import { Heart, Plus } from "lucide-react";
-
-const money = (amount) => `$${Number(amount).toFixed(2)}`;
+import { formatCurrency } from "../formatCurrency.js";
 
 function ProductCard({ product, onAdd }) {
   return (
@@ -16,7 +15,7 @@ function ProductCard({ product, onAdd }) {
       </div>
       <div className="product-details">
         <div><h3>{product.name}</h3><span>{product.color}</span></div>
-        <strong>{money(product.price)}</strong>
+        <strong>{formatCurrency(product.price)}</strong>
       </div>
     </article>
   );

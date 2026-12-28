@@ -7,7 +7,7 @@ function MobileMoreMenu({ isOpen, onClose }) {
   return (
     <div className="mobile-more-page" role="dialog" aria-modal="true" aria-label="More menu">
       <header className="mobile-more-header">
-        <a className="wordmark" href="#home" onClick={onClose}>wearwell<span>.</span></a>
+        <a className="wordmark" href="#home" onClick={onClose}>Johnon Ime <span>clothyLine</span></a>
         <button type="button" onClick={onClose} aria-label="Close more menu"><X size={21} /></button>
       </header>
       <div className="mobile-more-content">
@@ -19,7 +19,7 @@ function MobileMoreMenu({ isOpen, onClose }) {
         </nav>
         <div className="mobile-more-note">
           <span className="eyebrow">A LITTLE PERK</span>
-          <p>Free shipping on orders over $100.</p>
+          <p>Free shipping on orders over ₦100.</p>
         </div>
       </div>
     </div>

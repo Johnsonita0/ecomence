@@ -5,7 +5,7 @@ function StoryNote() {
     <section className="story-section" id="story">
       <span className="eyebrow">A SMALL NOTE FROM US</span>
       <p>Getting dressed should feel like <em>you.</em></p>
-      <a href="#collection">A little more about Wearwell</a>
+      <a href="#collection">A little more about Johnon Ime clothyLine</a>
     </section>
   );
 }

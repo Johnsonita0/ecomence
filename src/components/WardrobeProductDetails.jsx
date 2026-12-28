@@ -1,7 +1,6 @@
 import React from "react";
 import { Plus } from "lucide-react";
-
-const money = (amount) => `$${Number(amount).toFixed(2)}`;
+import { formatCurrency } from "../formatCurrency.js";
 
 function WardrobeProductDetails({ product, onAdd }) {
   if (!product) return null;
@@ -15,7 +14,7 @@ function WardrobeProductDetails({ product, onAdd }) {
         <div className="wardrobe-detail-meta">
           <span>Color</span><strong>{product.color}</strong>
         </div>
-        <strong className="wardrobe-detail-price">{money(product.price)}</strong>
+        <strong className="wardrobe-detail-price">{formatCurrency(product.price)}</strong>
         <button className="wardrobe-add-button" type="button" onClick={(event) => onAdd(product, event.currentTarget)}>
           Add to cart <Plus size={16} />
         </button>

@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { Minus, Plus, ShoppingCart, X } from "lucide-react";
-
-const money = (amount) => `$${Number(amount).toFixed(2)}`;
+import { formatCurrency } from "../formatCurrency.js";
 
 function CartDrawer({ isOpen, items, subtotal, onClose, onChangeQuantity, onRemove, onCheckout }) {
   useEffect(() => {
@@ -55,7 +54,7 @@ function CartDrawer({ isOpen, items, subtotal, onClose, onChangeQuantity, onRemo
                 <div className="cart-item" key={item.id}>
                   <img src={item.image} alt={item.name} />
                   <div className="cart-item-info">
-                    <h3>{item.name}</h3><span>{item.color}</span><strong>{money(item.price)}</strong>
+                    <h3>{item.name}</h3><span>{item.color}</span><strong>{formatCurrency(item.price)}</strong>
                     <div className="quantity-control">
                       <button type="button" onClick={() => onChangeQuantity(item.id, -1)} aria-label={`Remove one ${item.name}`}><Minus size={13} /></button>
                       <span>{item.quantity}</span>
@@ -67,7 +66,7 @@ function CartDrawer({ isOpen, items, subtotal, onClose, onChangeQuantity, onRemo
               ))}
             </div>
             <div className="drawer-summary">
-              <div><span>Subtotal</span><strong>{money(subtotal)}</strong></div>
+              <div><span>Subtotal</span><strong>{formatCurrency(subtotal)}</strong></div>
               <p>Shipping and any applicable taxes are calculated at checkout.</p>
               <button className="checkout-button" type="button" onClick={onCheckout}>Continue to checkout</button>
             </div>

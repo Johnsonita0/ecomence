@@ -6,12 +6,12 @@ function StoreHeader({ cartOpen, onToggleCart }) {
     <>
       <div className="announcement">
         <span>Thoughtful everyday style</span>
-        <span className="announcement-detail">Free shipping on orders over $100</span>
+        <span className="announcement-detail">Free shipping on orders over ₦100</span>
         <span className="announcement-right">Made for your kind of everyday</span>
       </div>
 
       <header className="site-header">
-        <a className="wordmark" href="#home" aria-label="Wearwell home">wearwell<span>.</span></a>
+        <a className="wordmark" href="#home" aria-label="Johnon Ime clothyLine home">Johnon Ime <span>clothyLine</span></a>
         <nav className="desktop-nav" aria-label="Main navigation">
           <a className="nav-active" href="#collection">Shop all</a>
           <a href="#collection">New in</a>

@@ -1,6 +1,6 @@
 # ecomence
 
-React storefront for the Wearwell clothing store. The backend source is maintained separately in [ecomencebaackend](https://github.com/Johnsonita0/ecomencebaackend).
+React storefront for Johnon Ime clothyLine. The backend source is maintained separately in [ecomencebaackend](https://github.com/Johnsonita0/ecomencebaackend).
 
 ## Run locally
 
