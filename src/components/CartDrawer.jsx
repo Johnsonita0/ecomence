@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { Minus, Plus, ShoppingCart, X } from "lucide-react";
 import { formatCurrency } from "../formatCurrency.js";
 
-function CartDrawer({ isOpen, items, subtotal, onClose, onChangeQuantity, onRemove, onCheckout }) {
+function CartDrawer({ isOpen, items, subtotal, onClose, onClear, onChangeQuantity, onRemove, onCheckout }) {
   useEffect(() => {
     if (!isOpen) return;
 
@@ -38,14 +38,17 @@ function CartDrawer({ isOpen, items, subtotal, onClose, onChangeQuantity, onRemo
       <aside className="cart-drawer" aria-label="Shopping cart">
         <div className="drawer-heading">
           <div><span className="eyebrow">YOUR GOOD THINGS</span><h2>Your cart</h2></div>
-          <button type="button" onClick={onClose} aria-label="Close cart"><X size={21} /></button>
+          <div className="drawer-heading-actions">
+            {items.length > 0 && <button className="clear-cart-button" type="button" onClick={onClear}>Clear all</button>}
+            <button type="button" onClick={onClose} aria-label="Close cart"><X size={21} /></button>
+          </div>
         </div>
         {items.length === 0 ? (
           <div className="empty-cart">
             <ShoppingCart size={30} strokeWidth={1.3} />
             <h3>Your cart's taking a little break.</h3>
             <p>There's something lovely waiting on the rail.</p>
-            <button className="primary-link" type="button" onClick={onClose}>Continue shopping</button>
+            <button className="primary-link" type="button" onClick={onClose}>Return to shop</button>
           </div>
         ) : (
           <>
@@ -69,6 +72,7 @@ function CartDrawer({ isOpen, items, subtotal, onClose, onChangeQuantity, onRemo
               <div><span>Subtotal</span><strong>{formatCurrency(subtotal)}</strong></div>
               <p>Shipping and any applicable taxes are calculated at checkout.</p>
               <button className="checkout-button" type="button" onClick={onCheckout}>Continue to checkout</button>
+              <button className="return-to-shop-button" type="button" onClick={onClose}>Return to shop</button>
             </div>
           </>
         )}

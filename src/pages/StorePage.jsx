@@ -133,6 +133,7 @@ function StorePage() {
         items={cart}
         subtotal={subtotal}
         onClose={() => setCartOpen(false)}
+        onClear={() => setCart([])}
         onChangeQuantity={changeQuantity}
         onRemove={(productId) => setCart((items) => items.filter((item) => item.id !== productId))}
         onCheckout={() => setNotice("Checkout can be connected when you're ready.")}
