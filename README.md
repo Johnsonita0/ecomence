@@ -2,6 +2,8 @@
 
 React storefront for Johnon Ime clothyLine. The backend source is maintained separately in [ecomencebaackend](https://github.com/Johnsonita0/ecomencebaackend).
 
+The landing page stays at `/`; the full catalog and category filters are available at `/shop`.
+
 ## Run locally
 
 1. Copy `.env.example` to `.env`.

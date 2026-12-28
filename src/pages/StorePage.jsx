@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Navigate, useLocation } from "react-router-dom";
 import CartDrawer from "../components/CartDrawer.jsx";
 import HeroSection from "../components/HeroSection.jsx";
 import MobileBottomNav from "../components/MobileBottomNav.jsx";
@@ -17,6 +18,9 @@ const DEFAULT_API_URL = import.meta.env.PROD
 const API_URL = (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/$/, "");
 
 function StorePage() {
+  const location = useLocation();
+  const pathname = location.pathname.replace(/\/+$/, "") || "/";
+  const isShopPage = pathname === "/shop";
   const [products, setProducts] = useState([]);
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
@@ -25,6 +29,14 @@ function StorePage() {
   const [error, setError] = useState("");
   const [flyingItem, setFlyingItem] = useState(null);
   const flightId = useRef(0);
+
+  useEffect(() => {
+    if (location.hash) {
+      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -95,14 +107,29 @@ function StorePage() {
     });
   }
 
+  if (pathname !== "/" && !isShopPage) return <Navigate to="/" replace />;
+
   return (
     <div className={cartOpen ? "store cart-open" : "store"}>
       <StoreHeader cartOpen={cartOpen} onToggleCart={toggleCart} />
-      <main id="home">
-        <HeroSection />
-        <ProductRail products={products} error={error} onAdd={addToCart} />
-        <ProductCollection products={products} onAdd={addToCart} />
-        <StoryNote />
+      <main id={isShopPage ? "shop" : "home"}>
+        {isShopPage ? (
+          <ProductCollection
+            products={products}
+            onAdd={addToCart}
+            error={error}
+            pageSize={8}
+            eyebrow="THE COLLECTION"
+            heading="Shop all pieces"
+          />
+        ) : (
+          <>
+            <HeroSection />
+            <ProductRail products={products} error={error} onAdd={addToCart} />
+            <ProductCollection products={products} onAdd={addToCart} />
+            <StoryNote />
+          </>
+        )}
       </main>
       <SiteFooter />
       <Toast>{notice}</Toast>

@@ -1,5 +1,6 @@
 import React from "react";
 import { ShoppingCart } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function StoreHeader({ cartOpen, onToggleCart }) {
   return (
@@ -11,14 +12,14 @@ function StoreHeader({ cartOpen, onToggleCart }) {
       </div>
 
       <header className="site-header">
-        <a className="wordmark" href="#home" aria-label="Johnon Ime clothyLine home">Johnon Ime <span>clothyLine</span></a>
+        <Link className="wordmark" to="/" aria-label="Johnon Ime clothyLine home">Johnon Ime <span>clothyLine</span></Link>
         <nav className="desktop-nav" aria-label="Main navigation">
-          <a className="nav-active" href="#collection">Shop all</a>
-          <a href="#collection">New in</a>
-          <a href="#story">Our story</a>
+          <Link className="nav-active" to="/shop">Shop all</Link>
+          <Link to="/shop">New in</Link>
+          <Link to="/#story">Our story</Link>
         </nav>
         <div className="header-actions">
-          <a className="account-link" href="#story">A little about us</a>
+          <Link className="account-link" to="/#story">A little about us</Link>
           <button className="cart-button" data-cart-target type="button" onClick={onToggleCart} aria-label="Toggle cart" aria-expanded={cartOpen}>
             <ShoppingCart size={18} strokeWidth={1.7} />
             <span>Cart</span>

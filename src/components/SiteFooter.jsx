@@ -1,13 +1,14 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 function SiteFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="site-footer">
-      <a className="wordmark" href="#home">Johnon Ime <span>clothyLine</span></a>
+      <Link className="wordmark" to="/">Johnon Ime <span>clothyLine</span></Link>
       <span>Made for all the little things.</span>
-      <span>© Johnon Ime clothyLine {currentYear}</span>
+      <span>© JohnonIme clothyLine {currentYear}</span>
     </footer>
   );
 }

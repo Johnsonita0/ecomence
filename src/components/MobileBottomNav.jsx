@@ -1,17 +1,18 @@
 import React from "react";
 import { Home, Menu, ShoppingCart, Store } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function MobileBottomNav({ cartOpen, onToggleCart, onOpenMore }) {
   return (
     <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
-      <a className="mobile-nav-item" href="#home">
+      <Link className="mobile-nav-item" to="/">
         <Home size={19} />
         <span>Home</span>
-      </a>
-      <a className="mobile-nav-item" href="#collection">
+      </Link>
+      <Link className="mobile-nav-item" to="/shop">
         <Store size={19} />
         <span>Shop</span>
-      </a>
+      </Link>
       <button className="mobile-nav-item" type="button" onClick={onToggleCart} aria-label="Toggle cart" aria-expanded={cartOpen}>
         <ShoppingCart size={19} />
         <span>Cart</span>
