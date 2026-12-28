@@ -8,7 +8,7 @@ React storefront for the Wearwell clothing store. The backend source is maintain
 2. Set `VITE_API_URL` to the backend API origin (locally: `http://localhost:4000`).
 3. Run `npm install` and `npm run dev`.
 
-The GitHub repository URL is not the API URL. For deployment, set `VITE_API_URL` to the deployed backend's HTTPS origin before building.
+The GitHub repository URL is not the API URL. Production defaults to `https://ecomencebaackend.vercel.app`; set `VITE_API_URL` in Vercel to override it. The API URL should be the backend origin only, without `/api/products`.
 
 ## Source layout
 

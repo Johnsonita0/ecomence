@@ -11,7 +11,10 @@ import StoryNote from "../components/StoryNote.jsx";
 import Toast from "../components/Toast.jsx";
 import { ShoppingCart } from "lucide-react";
 
-const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:4000").replace(/\/$/, "");
+const DEFAULT_API_URL = import.meta.env.PROD
+  ? "https://ecomencebaackend.vercel.app"
+  : "http://localhost:4000";
+const API_URL = (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/$/, "");
 
 function StorePage() {
   const [products, setProducts] = useState([]);
