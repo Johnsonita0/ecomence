@@ -65,7 +65,8 @@ h1, h2, h3, p { margin-top: 0; }
 .rail-controls { display: flex; align-items: center; gap: 8px; padding-bottom: 3px; }
 .rail-controls button { display: grid; place-items: center; min-width: 62px; height: 34px; padding: 0 10px; border: 1px solid #d5d3ca; border-radius: 20px; background: transparent; font-size: 9px; }
 .rail-controls button:hover { background: white; }
-.wardrobe-scene { display: grid; gap: 22px; margin-top: 25px; }
+.wardrobe-scene { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 25px; }
+.wardrobe-scene > * { min-width: 0; }
 .wardrobe-filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
 .wardrobe-filters::-webkit-scrollbar { display: none; }
 .wardrobe-filter { flex: 0 0 auto; padding: 9px 14px; border: 1px solid #d8d5cb; border-radius: 30px; background: transparent; color: #75766d; font-size: 10px; }
@@ -86,7 +87,7 @@ h1, h2, h3, p { margin-top: 0; }
 .wardrobe-item-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
 .wardrobe-item:hover .wardrobe-item-image img, .wardrobe-item.selected .wardrobe-item-image img { transform: scale(1.05); }
 .wardrobe-item-name { max-width: 96px; min-height: 24px; font-size: 9px; line-height: 1.35; }
-.wardrobe-detail-panel { display: grid; grid-template-columns: 1fr .9fr; height: 360px; overflow: hidden; border: 1px solid var(--line); background: var(--paper); animation: wardrobe-detail-in .35s ease both; }
+.wardrobe-detail-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); height: 360px; overflow: hidden; border: 1px solid var(--line); background: var(--paper); animation: wardrobe-detail-in .35s ease both; }
 @keyframes wardrobe-detail-in { from { opacity: .6; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .wardrobe-detail-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 26px 30px; }
 .wardrobe-detail-copy h3 { margin: 12px 0; font-family: "Playfair Display", serif; font-size: 30px; font-weight: 500; letter-spacing: -.035em; }
@@ -215,7 +216,7 @@ h1, h2, h3, p { margin-top: 0; }
   .wardrobe-item { flex-basis: 90px; }
   .wardrobe-item-image { width: 70px; height: 98px; }
   .wardrobe-item-name { max-width: 82px; font-size: 8px; }
-  .wardrobe-detail-panel { grid-template-columns: 1fr; }
+  .wardrobe-detail-panel { grid-template-columns: minmax(0, 1fr); }
   .wardrobe-detail-panel { height: auto; }
   .wardrobe-detail-image { height: 250px; }
   .wardrobe-detail-copy { padding: 20px; }
